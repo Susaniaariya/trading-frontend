@@ -1,120 +1,210 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
-// Add this line at the top of both Login.js and Signup.js
+import "react-toastify/dist/ReactToastify.css";
 import "../styles/Auth.css";
+
 const Signup = () => {
-  const navigate = useNavigate();
   const [inputValue, setInputValue] = useState({
+    username: "",
     email: "",
     password: "",
-    username: "",
   });
 
-  const { email, password, username } = inputValue;
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const { username, email, password } = inputValue;
 
   const handleOnChange = (e) => {
     const { name, value } = e.target;
-    setInputValue({ ...inputValue, [name]: value });
+
+    setInputValue((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
+
+    setLoading(true);
+
     try {
       const { data } = await axios.post(
         "https://sangini-e893.onrender.com/signup",
-        { ...inputValue },
+        inputValue,
         { withCredentials: true },
       );
 
-      // 1. Destructure the token from your response
       const { success, message, token } = data;
 
-      if (success) {
-        // 2. Save the token so the user stays "Logged In"
+      if (success && token) {
         localStorage.setItem("token", token);
 
-        toast.success(message);
+        toast.success(message || "Welcome to Sangini!");
 
         setTimeout(() => {
-          // 3. Use window.location.href to ensure the app state refreshes
-          // and recognizes the new token in the header/navbar
           window.location.href = "/apps";
         }, 1000);
-      } else {
-        toast.error(message);
+
+        return;
       }
+
+      if (success) {
+        toast.success("Account created. Please log in.");
+
+        setTimeout(() => {
+          window.location.href = "/login";
+        }, 1000);
+
+        return;
+      }
+
+      toast.error(message || "Unable to create account.");
     } catch (error) {
-      toast.error("Something went wrong!");
+      toast.error(
+        error.response?.data?.message ||
+          "Something went wrong. Please try again.",
+      );
     }
-    setInputValue({ email: "", password: "", username: "" });
+
+    setLoading(false);
   };
 
   return (
-    <div className="auth_page">
-      <div className="auth_card shadow-lg">
-        <h2 className="fw-bold mb-3 text-center">Create Account</h2>
-        <p className="text-muted text-center mb-4">Join our community today</p>
+    <main className="sg-auth-page sg-auth-signup">
+      {/* Himalayan photography */}
+      <aside className="sg-auth-visual">
+        <img
+          src="/media/images/homeHero.png"
+          alt="Himalayan mountains at sunrise"
+          className="sg-auth-image"
+        />
 
-        <form onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label className="form-label fw-semibold">Username</label>
-            <input
-              type="text"
-              name="username"
-              value={username}
-              className="form-control p-2"
-              placeholder="johndoe123"
-              onChange={handleOnChange}
-              required
-            />
+        <div className="sg-auth-overlay" />
+
+        <div className="sg-auth-visual-content">
+          <span>YOUR FUTURE. YOUR PACE.</span>
+
+          <h2>
+            Small steps.
+            <br />
+            Bigger
+            <br />
+            <em>dreams.</em>
+          </h2>
+
+          <p>जोखिम बिना लगानी सिक्नुहोस्</p>
+        </div>
+
+        <div className="sg-auth-image-footer">
+          <span>SANGINI.</span>
+          <span>LEARN · PRACTICE · GROW</span>
+        </div>
+      </aside>
+
+      {/* Signup form */}
+      <section className="sg-auth-content">
+        <div className="sg-auth-form-wrap">
+          <Link to="/" className="sg-auth-back">
+            ← Back to home
+          </Link>
+
+          <div className="sg-auth-eyebrow">
+            <span />A NEW BEGINNING
           </div>
 
-          <div className="mb-3">
-            <label className="form-label fw-semibold">Email address</label>
-            <input
-              type="email"
-              name="email"
-              value={email}
-              className="form-control p-2"
-              placeholder="name@example.com"
-              onChange={handleOnChange}
-              required
-            />
-          </div>
+          <h1 className="sg-auth-heading">
+            Your future
+            <br />
+            <em>starts here.</em>
+          </h1>
 
-          <div className="mb-4">
-            <label className="form-label fw-semibold">Password</label>
-            <input
-              type="password"
-              name="password"
-              value={password}
-              className="form-control p-2"
-              placeholder="••••••••"
-              onChange={handleOnChange}
-              required
-            />
-          </div>
+          <p className="sg-auth-description">
+            Build your financial confidence, explore the market and learn
+            without risking real money.
+          </p>
 
-          <button
-            type="submit"
-            className="btn btn-primary w-100 py-2 fw-bold mb-3"
-          >
-            Sign Up
-          </button>
+          <form className="sg-auth-form" onSubmit={handleSubmit}>
+            <div className="sg-auth-field">
+              <label htmlFor="username">Username</label>
 
-          <div className="text-center">
-            <span className="text-muted">
-              Already have an account?{" "}
-              <Link to="/login" className="text-decoration-none fw-bold">
-                Login
-              </Link>
-            </span>
+              <input
+                id="username"
+                type="text"
+                name="username"
+                value={username}
+                placeholder="Choose your username"
+                onChange={handleOnChange}
+                autoComplete="username"
+                required
+              />
+            </div>
+
+            <div className="sg-auth-field">
+              <label htmlFor="email">Email address</label>
+
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={email}
+                placeholder="Enter your email"
+                onChange={handleOnChange}
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="sg-auth-field">
+              <label htmlFor="password">Password</label>
+
+              <div className="sg-auth-password">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={password}
+                  placeholder="Create a password"
+                  onChange={handleOnChange}
+                  autoComplete="new-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="sg-auth-password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" className="sg-auth-submit" disabled={loading}>
+              {loading ? "Creating account..." : "Create account"}
+
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <p className="sg-auth-switch">
+            Already a member? <Link to="/login">Log in</Link>
+          </p>
+
+          <div className="sg-auth-note">
+            Free to explore. No real money required.
           </div>
-        </form>
-      </div>
+        </div>
+      </section>
+
       <ToastContainer position="bottom-right" />
-    </div>
+    </main>
   );
 };
 

@@ -1,159 +1,179 @@
-
-
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import axios from "axios";
+import "./Navbar.css";
 
-// ✅ FIXED: Points directly to public folder
-const SANGINI_LOGO = "/media/images/LOGO2.png";
 
 const DASHBOARD_URL = "https://sangini-dashboard.vercel.app";
-
-const styles = {
-  nav: {
-    background: "linear-gradient(135deg, #fff0f3 0%, #fce4ec 100%)",
-    borderBottom: "1.5px solid #f8bbd0",
-    padding: "0.5rem 2rem",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    boxShadow: "0 2px 20px rgba(233, 30, 99, 0.08)",
-    position: "sticky",
-    top: 0,
-    zIndex: 1000,
-    backdropFilter: "blur(10px)",
-  },
-  logoImg: { height: "50px", width: "auto", objectFit: "contain" },
-  linksWrap: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.4rem",
-    listStyle: "none",
-    margin: 0,
-    padding: 0,
-  },
-  navLink: {
-    color: "#ad1457",
-    textDecoration: "none",
-    fontSize: "0.9rem",
-    fontWeight: "500",
-    padding: "0.4rem 0.85rem",
-    borderRadius: "50px",
-  },
-  walletBadge: {
-    background: "linear-gradient(135deg, #e91e63, #c2185b)",
-    color: "#fff",
-    padding: "0.4rem 1rem",
-    borderRadius: "50px",
-    fontSize: "0.85rem",
-    fontWeight: "700",
-    display: "flex",
-    alignItems: "center",
-    gap: "0.4rem",
-  },
-  btnLogout: {
-    background: "linear-gradient(135deg, #e91e63, #c2185b)",
-    color: "#fff",
-    border: "none",
-    padding: "0.42rem 1.1rem",
-    borderRadius: "50px",
-    fontSize: "0.85rem",
-    fontWeight: "600",
-    cursor: "pointer",
-    marginLeft: "0.5rem",
-  },
-};
+const API_URL = "https://sangini-e893.onrender.com";
 
 function Navbar() {
+  const location = useLocation();
   const token = localStorage.getItem("token");
+
   const [balance, setBalance] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = [
+    { label: "About", path: "/about" },
+    { label: "Product", path: "/product" },
+    { label: "Pricing", path: "/pricing" },
+    { label: "Support", path: "/support" },
+    { label: "Learn", path: "/learn" },
+  ];
 
   useEffect(() => {
-    if (!token) return;
-    const fetchBalance = () => {
+    let active = true;
+
+    setBalance(null);
+
+    if (token) {
       axios
-        .get("https://sangini-e893.onrender.com/me", {
+        .get(`${API_URL}/me`, {
           headers: { Authorization: token },
         })
-        .then((res) => setBalance(res.data.virtualBalance ?? 0))
+        .then((res) => {
+          if (active) {
+            setBalance(res.data.virtualBalance ?? 0);
+          }
+        })
         .catch((err) => console.error(err));
+    }
+
+    return () => {
+      active = false;
     };
-    fetchBalance();
   }, [token]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
     window.location.href = "/";
   };
 
-  // ✅ Pass token in URL when navigating to dashboard
   const handleDashboardClick = (e) => {
     e.preventDefault();
+
     const currentToken = localStorage.getItem("token");
+
     if (!currentToken) {
       window.location.href = "/login";
       return;
     }
-    window.location.href = `${DASHBOARD_URL}/?token=${currentToken}`;
+
+    window.location.href = `${DASHBOARD_URL}/?token=${encodeURIComponent(currentToken)}`;
   };
 
   return (
-    <>
-      <style>{`
-        .pink-nav-link:hover { background: #fce4ec !important; color: #c2185b !important; }
-        .pink-logout-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(233,30,99,0.3); }
-        .dashboard-nav-link:hover { background: #fce4ec !important; color: #c2185b !important; }
-      `}</style>
-      <nav style={styles.nav}>
-        <Link to="/" style={{ display: "flex", alignItems: "center" }}>
-          <img src={SANGINI_LOGO} alt="Home" style={styles.logoImg} />
+    <header className="sg-navbar">
+      <nav className="sg-nav-inner" aria-label="Main navigation">
+        {/* Logo */}
+        <Link to="/" className="sg-nav-brand" aria-label="Sangini home">
+          <svg
+            className="sg-brand-symbol"
+            viewBox="0 0 100 80"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <g
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 62 L35 15 L56 43 L70 24 L95 62" />
+              <path d="M25 31 L35 38 L45 29" />
+              <path d="M5 70 L95 70" />
+            </g>
+          </svg>
+
+          <span className="sg-brand-name">Sangini</span>
         </Link>
-        <ul style={styles.linksWrap}>
-          {["About", "Product", "Pricing", "Support", "Learn"].map((label) => (
-            <li key={label}>
-              <Link
-                className="pink-nav-link"
-                style={styles.navLink}
-                to={`/${label.toLowerCase()}`}
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
-          {token && (
-            <>
-              {/* ✅ Passes token in URL so dashboard can authenticate */}
-              <li>
-                <a
-                  href={DASHBOARD_URL}
-                  className="dashboard-nav-link"
-                  style={{ ...styles.navLink, fontWeight: "bold" }}
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          className={`sg-nav-toggle ${menuOpen ? "is-open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="sg-navigation"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        {/* Navigation */}
+        <div
+          id="sg-navigation"
+          className={`sg-nav-content ${menuOpen ? "is-open" : ""}`}
+        >
+          <ul className="sg-nav-links">
+            {navLinks.map((item) => (
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `sg-nav-link ${isActive ? "active" : ""}`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+
+          {/* Authentication */}
+          <div className="sg-nav-actions">
+            {token ? (
+              <>
+                {balance !== null && (
+                  <div className="sg-nav-wallet">
+                    <span className="sg-wallet-label">Virtual balance</span>
+
+                    <span className="sg-wallet-value">
+                      ₹
+                      {Number(balance).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </span>
+                  </div>
+                )}
+
+                <button
+                  className="sg-nav-primary"
                   onClick={handleDashboardClick}
                 >
                   Dashboard
-                </a>
-              </li>
-              {balance !== null && (
-                <li>
-                  <div style={styles.walletBadge}>
-                    <span>💰</span>₹{Number(balance).toFixed(2)}
-                  </div>
-                </li>
-              )}
-              <li>
-                <button
-                  className="pink-logout-btn"
-                  style={styles.btnLogout}
-                  onClick={handleLogout}
-                >
-                  Logout
+                  <span aria-hidden="true">↗</span>
                 </button>
-              </li>
-            </>
-          )}
-        </ul>
+
+                <button className="sg-nav-logout" onClick={handleLogout}>
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="sg-nav-login">
+                  Log in
+                </Link>
+
+                <Link to="/signup" className="sg-nav-primary">
+                  Get started
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
       </nav>
-    </>
+    </header>
   );
 }
 

@@ -1,208 +1,393 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import "./Footer.css";
 
-const styles = {
-  footer: {
-    background:
-      "linear-gradient(160deg, #fce4ec 0%, #fff0f3 60%, #f8e8ff 100%)",
-    borderTop: "1.5px solid #f8bbd0",
-    padding: "3.5rem 5% 2rem",
-    fontFamily: "'Georgia', serif",
-    marginTop: "2rem",
+const footerGroups = [
+  {
+    title: "Explore",
+    links: [
+      { label: "About Sangini", path: "/about" },
+      { label: "Our products", path: "/product" },
+      { label: "Pricing", path: "/pricing" },
+    ],
   },
-  topGrid: {
-    maxWidth: "1100px",
-    margin: "0 auto",
-    display: "grid",
-    gridTemplateColumns: "1.5fr 1fr 1fr 1fr",
-    gap: "2.5rem",
-    alignItems: "start",
+  {
+    title: "Discover",
+    links: [
+      { label: "Stock simulator", path: "/apps" },
+      { label: "Knowledge Portal", path: "/learn" },
+      { label: "My portfolio", path: "/apps" },
+    ],
   },
-  logoWrap: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.5rem",
-    marginBottom: "0.75rem",
+  {
+    title: "Support",
+    links: [
+      { label: "Help center", path: "/support" },
+      {
+        label: "Report an issue",
+        path: "/support#issue-report",
+      },
+    ],
   },
-  logoImg: { width: "110px" },
-  brandText: {
-    fontSize: "0.8rem",
-    color: "#ad5568",
-    lineHeight: "1.7",
-    fontFamily: "'Georgia', serif",
+  {
+    title: "Account",
+    links: [
+      { label: "Create account", path: "/signup" },
+      { label: "Log in", path: "/login" },
+      { label: "Dashboard", path: "/apps" },
+    ],
   },
-  colHeading: {
-    fontFamily: "'Georgia', serif",
-    fontSize: "0.95rem",
-    fontWeight: "700",
-    color: "#c2185b",
-    marginBottom: "1rem",
-    letterSpacing: "0.04em",
-    display: "flex",
-    alignItems: "center",
-    gap: "0.3rem",
-  },
-  link: {
-    display: "block",
-    fontSize: "0.82rem",
-    color: "#9e6070",
-    textDecoration: "none",
-    marginBottom: "0.45rem",
-    fontFamily: "'Georgia', serif",
-    transition: "color 0.2s ease",
-  },
-  divider: {
-    maxWidth: "1100px",
-    margin: "2rem auto 0",
-    height: "1px",
-    background: "linear-gradient(90deg, transparent, #f8bbd0, transparent)",
-  },
-  legalWrap: {
-    maxWidth: "1100px",
-    margin: "1.5rem auto 0",
-    fontSize: "0.72rem",
-    color: "#b07080",
-    lineHeight: "1.75",
-    fontFamily: "'Georgia', serif",
-  },
-  legalPara: {
-    marginBottom: "0.6rem",
-  },
-  bottomBar: {
-    maxWidth: "1100px",
-    margin: "1.5rem auto 0",
-    borderTop: "1px solid #f8bbd0",
-    paddingTop: "1.2rem",
-    textAlign: "center",
-    fontSize: "0.75rem",
-    color: "#ad5568",
-    fontFamily: "'Georgia', serif",
-  },
-};
-
-const companyLinks = ["About", "Philosophy", "Careers", "Contact Us"];
-const supportLinks = [
-  "Contact us",
-  "Support Portal",
-  "FAQs",
-  "How it works",
-  "Bulletin",
-];
-const accountLinks = [
-  "Create account",
-  "Login",
-  "Portfolio",
-  "Knowledge Portal",
-  "Quiz levels",
 ];
 
 function Footer() {
+  const [progress, setProgress] = useState(0);
+  const [openGroups, setOpenGroups] = useState([]);
+  const [legalOpen, setLegalOpen] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  const location = useLocation();
+
+  const loggedIn = Boolean(localStorage.getItem("token"));
+
+  /* Scroll progress */
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+
+      const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const percentage =
+        scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+      setProgress(Math.min(100, Math.max(0, percentage)));
+    };
+
+    updateProgress();
+
+    window.addEventListener("scroll", updateProgress, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateProgress);
+
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  /* Navigation and anchor scrolling */
+
+  useEffect(() => {
+    if (location.hash) {
+      const frame = requestAnimationFrame(() => {
+        const element = document.getElementById(location.hash.slice(1));
+
+        if (element) {
+          element.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+          });
+        }
+      });
+
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [location.pathname, location.hash]);
+
+  /* Footer entrance animation */
+
+  useEffect(() => {
+    const footer = document.querySelector(".sf-footer");
+
+    if (!footer || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(footer);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const toggleGroup = (index) => {
+    setOpenGroups((previous) =>
+      previous.includes(index)
+        ? previous.filter((item) => item !== index)
+        : [...previous, index],
+    );
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  };
+
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');
-        .pink-footer-link:hover { color: #e91e63 !important; }
-        @media (max-width: 768px) {
-          .footer-top-grid { grid-template-columns: 1fr 1fr !important; }
-        }
-        @media (max-width: 480px) {
-          .footer-top-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
+    <footer className={`sf-footer ${visible ? "sf-visible" : ""}`}>
+      {/* Animated brand strip */}
 
-      <footer style={styles.footer}>
-        <div className="footer-top-grid" style={styles.topGrid}>
-          {/* Brand */}
-          <div>
-            <div style={styles.logoWrap}>
-              <img
-                src="media/images/logo.svg"
-                alt="Sangini Logo"
-                style={styles.logoImg}
-              />
-              <span style={{ fontSize: "1.3rem" }}>🌸</span>
-            </div>
-            <p style={styles.brandText}>
-              Sangini — तपाईंको लगानी साथी
+      <div className="sf-marquee" aria-hidden="true">
+        <div className="sf-marquee-track">
+          {[0, 1].map((item) => (
+            <span key={item}>
+              Learn with curiosity. ✳ Grow with confidence. ✳ Small steps.
+              Bigger dreams. ✳
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="sf-container">
+        {/* Main call to action */}
+
+        <section className="sf-hero">
+          <div className="sf-hero-content">
+            <span className="sf-eyebrow">NEPAL INSPIRED. FUTURE FOCUSED.</span>
+
+            <h2>
+              The future
               <br />
-              A stock market simulator built for Nepal.
-              <br />
-              <br />
-              &copy; {new Date().getFullYear()} Sangini. Built by Susani Tamang.
+              <em>is yours.</em>
+            </h2>
+
+            <p>
+              A little curiosity today.
+              <br />A world of possibilities tomorrow.
             </p>
+
+            <Link
+              to={loggedIn ? "/apps" : "/signup"}
+              className="sf-cta"
+              onClick={scrollToTop}
+            >
+              <span>
+                {loggedIn ? "Continue your journey" : "Begin your journey"}
+              </span>
+
+              <span className="sf-cta-arrow">↗</span>
+            </Link>
           </div>
 
-          {/* Company */}
-          <div>
-            <p style={styles.colHeading}>✿ Company</p>
-            {companyLinks.map((label) => (
-              <a
-                key={label}
-                href="#"
-                className="pink-footer-link"
-                style={styles.link}
+          {/* Decorative animated artwork */}
+
+          <div className="sf-art" aria-hidden="true">
+            <div className="sf-orbit sf-orbit-one" />
+            <div className="sf-orbit sf-orbit-two" />
+            <div className="sf-orbit sf-orbit-three" />
+
+            <span className="sf-flower">✳</span>
+            <span className="sf-art-star">✦</span>
+
+            <span className="sf-art-caption">GOOD THINGS TAKE GROWTH.</span>
+          </div>
+        </section>
+
+        {/* Navigation */}
+
+        <nav className="sf-navigation" aria-label="Footer navigation">
+          {footerGroups.map((group, index) => {
+            const isOpen = openGroups.includes(index);
+
+            return (
+              <div
+                key={group.title}
+                className={`sf-nav-group ${isOpen ? "sf-group-open" : ""}`}
               >
-                {label}
-              </a>
-            ))}
+                <h3 className="sf-desktop-heading">
+                  <span>0{index + 1} /</span>
+                  {group.title}
+                </h3>
+
+                <button
+                  type="button"
+                  className="sf-mobile-heading"
+                  aria-expanded={isOpen}
+                  aria-controls={`sf-links-${index}`}
+                  onClick={() => toggleGroup(index)}
+                >
+                  <span>
+                    <small>0{index + 1} / </small>
+                    {group.title}
+                  </span>
+
+                  <span>{isOpen ? "−" : "+"}</span>
+                </button>
+
+                <div id={`sf-links-${index}`} className="sf-nav-links">
+                  {group.links.map((item) => (
+                    <Link
+                      key={item.label}
+                      to={item.path}
+                      onClick={() => {
+                        if (!item.path.includes("#")) {
+                          scrollToTop();
+                        } else if (
+                          location.pathname + location.hash ===
+                          item.path
+                        ) {
+                          document
+                            .getElementById(item.path.split("#")[1])
+                            ?.scrollIntoView({
+                              behavior: "auto",
+                            });
+                        }
+                      }}
+                    >
+                      <span>{item.label}</span>
+                      <span className="sf-link-arrow">↗</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </nav>
+
+        {/* Brand identity */}
+
+        <section className="sf-brand">
+          <div className="sf-brand-top">
+            <span>INDEPENDENTLY BUILT.</span>
+            <span>INSPIRED BY NEPAL.</span>
           </div>
 
-          {/* Support */}
-          <div>
-            <p style={styles.colHeading}>🌷 Support</p>
-            {supportLinks.map((label) => (
-              <a
-                key={label}
-                href="#"
-                className="pink-footer-link"
-                style={styles.link}
+          <Link
+            to="/"
+            className="sf-wordmark"
+            aria-label="Sangini homepage"
+            onClick={scrollToTop}
+          >
+            Sangini<span>.</span>
+          </Link>
+
+          <div className="sf-brand-bottom">
+            <div>
+              <p className="sf-nepali">तपाईंको लगानी साथी।</p>
+
+              <p className="sf-brand-description">Your financial companion.</p>
+            </div>
+
+            {/* Back to top with scroll progress */}
+
+            <div className="sf-back-top">
+              <button
+                type="button"
+                className="sf-scroll-button"
+                onClick={scrollToTop}
+                aria-label="Scroll back to top"
               >
-                {label}
-              </a>
-            ))}
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="29"
+                    fill="none"
+                    stroke="#79594c"
+                    strokeWidth="1.5"
+                  />
+
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="29"
+                    fill="none"
+                    stroke="#ead6c3"
+                    strokeWidth="2"
+                    strokeDasharray={2 * Math.PI * 29}
+                    strokeDashoffset={2 * Math.PI * 29 * (1 - progress / 100)}
+                    strokeLinecap="round"
+                    transform="rotate(-90 32 32)"
+                  />
+                </svg>
+
+                <span>↑</span>
+              </button>
+
+              <span>BACK TO TOP</span>
+            </div>
           </div>
+        </section>
 
-          {/* Account */}
-          <div>
-            <p style={styles.colHeading}>💕 Account</p>
-            {accountLinks.map((label) => (
-              <a
-                key={label}
-                href="#"
-                className="pink-footer-link"
-                style={styles.link}
-              >
-                {label}
-              </a>
-            ))}
+        {/* Educational disclaimer */}
+
+        <section className="sf-legal">
+          <button
+            type="button"
+            className="sf-legal-toggle"
+            aria-expanded={legalOpen}
+            aria-controls="sf-legal-details"
+            onClick={() => setLegalOpen(!legalOpen)}
+          >
+            <span>Educational purpose & important information</span>
+
+            <span>{legalOpen ? "−" : "+"}</span>
+          </button>
+
+          <p className="sf-disclaimer">
+            Sangini is an educational stock market simulator. No real money or
+            securities are traded.
+          </p>
+
+          <div
+            id="sf-legal-details"
+            className={`sf-legal-details ${legalOpen ? "sf-legal-open" : ""}`}
+            aria-hidden={!legalOpen}
+          >
+            <div>
+              <p>
+                All prices displayed on Sangini are simulated and do not reflect
+                actual market values.
+              </p>
+
+              <p>
+                Sangini is a student project and is not affiliated with any
+                licensed brokerage, financial institution or regulatory body.
+                Nothing on this platform constitutes financial advice.
+              </p>
+
+              <p>
+                Investing in real securities involves market risks. Always
+                review relevant information before investing through a licensed
+                broker.
+              </p>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div style={styles.divider} />
+        {/* Bottom bar */}
 
-        {/* Legal */}
-        <div style={styles.legalWrap}>
-          <p style={styles.legalPara}>
-            Sangini is a stock market simulator built for educational purposes.
-            No real money is involved and no actual trades are executed. All
-            prices shown are simulated and do not reflect real market values.
-          </p>
-          <p style={styles.legalPara}>
-            This platform is a student project and is not affiliated with any
-            licensed brokerage, financial institution, or regulatory body.
-            Nothing on this platform should be considered financial advice.
-          </p>
-          <p style={styles.legalPara}>
-            Investments in real securities markets are subject to market risks.
-            Always read all related documents carefully before investing real
-            money through a licensed broker.
-          </p>
-        </div>
+        <div className="sf-bottom">
+          <span>© {new Date().getFullYear()} Sangini.</span>
 
-        <div style={styles.bottomBar}>
-          made with 🌸 &nbsp;·&nbsp; sangini &nbsp;·&nbsp; नेपालको लागि बनाइएको
+          <span>
+            Designed & developed by <strong>Susani Tamang.</strong>
+          </span>
+
+          <span className="sf-bottom-nepali">
+            नेपालको लागि बनाइएको <span>✳</span>
+          </span>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }
 

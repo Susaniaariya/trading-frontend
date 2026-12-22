@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import axios from "axios";
 import "./index.css";
 import HomePage from "./landing_page/home/HomePage";
-import Signup from "./landing_page/signup/Signup";
+import Signup from "./pages/Signup.jsx";
 import SupportPage from "./landing_page/support/SupportPage";
 import AboutPage from "./landing_page/about/AboutPage";
 import PricingPage from "./landing_page/pricing/PricingPage";

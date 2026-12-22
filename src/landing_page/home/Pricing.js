@@ -1,115 +1,108 @@
-import React from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+
+const benefits = [
+  {
+    title: "Stock simulator",
+    description: "Practice investing with simulated prices and virtual money.",
+    icon: "↗",
+  },
+  {
+    title: "Knowledge Portal",
+    description: "Complete lessons, earn points and unlock quiz levels.",
+    icon: "✳",
+  },
+  {
+    title: "Portfolio tracking",
+    description: "Explore your holdings, average costs and portfolio value.",
+    icon: "◎",
+  },
+  {
+    title: "Account progress",
+    description: "Return to your saved portfolio and learning progress.",
+    icon: "✓",
+  },
+];
 
 function Pricing() {
-  const deepPink = "#d63384";
-  const lightPinkBg = "#fff9fb";
+  const [active, setActive] = useState(0);
 
   return (
-    <div
-      className="container-fluid py-5 mb-5"
-      style={{ backgroundColor: lightPinkBg }}
-    >
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-md-5">
-            <p
-              className="text-uppercase mb-2"
-              style={{
-                color: deepPink,
-                fontSize: "0.8rem",
-                letterSpacing: "1.5px",
-                fontWeight: "600",
-              }}
-            >
-              सबैका लागि निःशुल्क
+    <section className="sh-section sh-pricing">
+      <div className="sh-container">
+        <div className="sh-section-label">
+          <span>03 / ACCESS WITHOUT BARRIERS</span>
+          <span lang="ne">सबैका लागि निःशुल्क</span>
+        </div>
+
+        <div className="sh-split sh-pricing-layout">
+          <div>
+            <h2 className="sh-heading">
+              Knowledge
+              <br />
+              is priceless.
+              <br />
+              <em>Access is free.</em>
+            </h2>
+
+            <p className="sh-copy">
+              No subscriptions. No hidden fees. No real money required.
+              Everything you need to start learning, without the financial
+              barriers.
             </p>
-            <h1
-              className="mb-4"
-              style={{
-                fontFamily: "'Playfair Display', serif",
-                fontSize: "2.8rem",
-              }}
-            >
-              Everything is{" "}
-              <span style={{ color: deepPink, fontStyle: "italic" }}>free</span>
-            </h1>
-            <p className="text-muted mb-4" style={{ lineHeight: "1.7" }}>
-              Sangini is a simulator — no real money involved, no hidden fees,
-              no subscriptions. Create an account and get full access to
-              everything instantly.
-            </p>
+
+            <Link to="/signup" className="sh-button">
+              Get started for free <span>↗</span>
+            </Link>
           </div>
-          <div className="col-md-1"></div>
-          <div className="col-md-6">
-            <div className="row g-4 text-center">
-              <div className="col-6">
-                <div
-                  className="p-4 shadow-sm border-0"
-                  style={{ backgroundColor: "white", borderRadius: "25px" }}
-                >
-                  <h1 className="mb-2 fw-bold" style={{ color: deepPink }}>
-                    रु ०
-                  </h1>
-                  <p className="text-muted small fw-medium m-0">
-                    Stock simulator &<br />
-                    portfolio tracking
-                  </p>
-                </div>
-              </div>
-              <div className="col-6">
-                <div
-                  className="p-4 shadow-sm border-0"
-                  style={{ backgroundColor: "white", borderRadius: "25px" }}
-                >
-                  <h1 className="mb-2 fw-bold" style={{ color: deepPink }}>
-                    रु ०
-                  </h1>
-                  <p className="text-muted small fw-medium m-0">
-                    Knowledge Portal &<br />
-                    quiz levels
-                  </p>
-                </div>
-              </div>
-              <div className="col-6">
-                <div
-                  className="p-4 shadow-sm border-0"
-                  style={{ backgroundColor: "white", borderRadius: "25px" }}
-                >
-                  <h1 className="mb-2 fw-bold" style={{ color: deepPink }}>
-                    रु ०
-                  </h1>
-                  <p className="text-muted small fw-medium m-0">
-                    Real-time price
-                    <br />
-                    simulation
-                  </p>
-                </div>
-              </div>
-              <div className="col-6">
-                <div
-                  className="p-4 shadow-sm border-0"
-                  style={{ backgroundColor: "white", borderRadius: "25px" }}
-                >
-                  <h1 className="mb-2 fw-bold" style={{ color: deepPink }}>
-                    रु ०
-                  </h1>
-                  <p className="text-muted small fw-medium m-0">
-                    Order history &<br />
-                    account progress
-                  </p>
-                </div>
-              </div>
+
+          <div className="sh-price-card">
+            <div className="sh-price-top">
+              <span>THE SANGINI EXPERIENCE</span>
+              <span>✳</span>
             </div>
-            <p
-              className="text-center mt-4 text-muted"
-              style={{ fontSize: "0.75rem", letterSpacing: "0.5px" }}
-            >
-              *कुनै लुकेको शुल्क छैन। No real money, ever.
-            </p>
+
+            <div className="sh-price">
+              <span>रु</span> 0
+            </div>
+
+            <p className="sh-price-caption">Full access. Zero cost.</p>
+
+            <div className="sh-price-options">
+              {benefits.map((benefit, index) => (
+                <button
+                  type="button"
+                  key={benefit.title}
+                  aria-expanded={active === index}
+                  aria-controls={`sh-price-info-${index}`}
+                  onClick={() => setActive(active === index ? -1 : index)}
+                  className={active === index ? "sh-price-selected" : ""}
+                >
+                  <span className="sh-price-icon">{benefit.icon}</span>
+
+                  <span>{benefit.title}</span>
+
+                  <span>{active === index ? "−" : "+"}</span>
+                </button>
+              ))}
+
+              {benefits.map((benefit, index) => (
+                <div
+                  key={benefit.title}
+                  id={`sh-price-info-${index}`}
+                  hidden={active !== index}
+                  className="sh-price-description"
+                >
+                  {benefit.description}
+                </div>
+              ))}
+            </div>
+
+            <p className="sh-price-note">Free to learn. Free to explore.</p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

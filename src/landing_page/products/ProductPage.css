@@ -1,0 +1,865 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari&display=swap");
+
+/* DESIGN SYSTEM */
+
+.sp-page {
+  --cream: #f7f2e7;
+  --rose: #ae8b83;
+  --ink: #39241f;
+  --muted: #79635c;
+  --champagne: #ead6c3;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Manrope", sans-serif;
+
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+.sp-page *,
+.sp-page *::before,
+.sp-page *::after {
+  box-sizing: border-box;
+}
+
+.sp-page h1,
+.sp-page h2,
+.sp-page h3,
+.sp-page p {
+  margin: 0;
+}
+
+.sp-page h1,
+.sp-page h2,
+.sp-page h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.sp-page h2 {
+  font-size: clamp(3.2rem, 6.5vw, 7rem);
+  line-height: 0.95;
+}
+
+.sp-page em {
+  font-weight: 400;
+}
+
+.sp-page p {
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.85;
+}
+
+.sp-page button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sp-page button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.sp-page button:focus-visible,
+.sp-page a:focus-visible {
+  outline: 3px solid #91695e;
+  outline-offset: 4px;
+}
+
+.sp-container {
+  width: min(88%, 1440px);
+  margin-inline: auto;
+}
+
+.sp-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.sp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 1rem 1.8rem;
+  border: 0;
+  border-radius: 100px;
+  background: #53362f;
+  color: #fff8ee !important;
+  text-decoration: none !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.sp-button:hover {
+  transform: translateY(-4px);
+  background: #39241f;
+}
+
+.sp-nepali {
+  display: block;
+  font-family: "Noto Sans Devanagari", sans-serif;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}
+
+/* HERO */
+
+.sp-hero {
+  background: #e8d8c8;
+  position: relative;
+  padding: clamp(4rem, 8vw, 9rem) 0 2rem;
+}
+
+.sp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  min-height: 65svh;
+}
+
+.sp-hero-content {
+  animation: sp-enter 0.9s ease both;
+}
+
+.sp-hero h1 {
+  font-size: clamp(4.5rem, 8.5vw, 10rem);
+  line-height: 0.88;
+  margin-bottom: 2rem;
+}
+
+.sp-hero h1 em {
+  color: #93685e;
+}
+
+.sp-hero-content p {
+  max-width: 480px;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.sp-hero-visual {
+  position: relative;
+  min-width: 0;
+  animation: sp-enter 1.2s ease both;
+}
+
+.sp-hero-visual > img {
+  display: block;
+  width: 100%;
+  height: clamp(400px, 43vw, 650px);
+  object-fit: cover;
+  border-radius: 48% 48% 24px 24px;
+}
+
+.sp-floating-card {
+  position: absolute;
+  bottom: 8%;
+  left: -8%;
+  width: min(85%, 340px);
+  padding: 1.6rem;
+  border: 1px solid #ffffff80;
+  border-radius: 22px;
+  background: #fff8eedb;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px #39241f20;
+  animation: sp-float 5s ease-in-out infinite;
+}
+
+.sp-floating-card > span {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  font-weight: 800;
+}
+
+.sp-floating-card strong {
+  display: block;
+  font-size: clamp(2rem, 3vw, 3rem);
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.sp-floating-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sp-floating-card svg {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.sp-hero-bottom {
+  width: 88%;
+  margin: 3rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+}
+
+/* MOVING TEXT */
+
+.sp-marquee {
+  overflow: hidden;
+  background: #ae8b83;
+  color: #fff8ee;
+  padding: 1.4rem 0;
+}
+
+.sp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sp-marquee 35s linear infinite;
+}
+
+.sp-marquee-track span {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 4rem);
+  padding-right: 2rem;
+}
+
+.sp-marquee:hover .sp-marquee-track {
+  animation-play-state: paused;
+}
+
+/* INTERACTIVE MARKET LAB */
+
+.sp-demo-section,
+.sp-quiz-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(3rem, 7vw, 9rem);
+  padding-block: clamp(5rem, 10vw, 11rem);
+}
+
+.sp-demo-section {
+  scroll-margin-top: 100px;
+}
+
+.sp-demo-copy h2 em,
+.sp-quiz-section h2 em {
+  color: #93685e;
+}
+
+.sp-demo-copy p,
+.sp-quiz-section > div > p {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.sp-mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #d5c3b4;
+}
+
+.sp-mini-stats strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1;
+  font-weight: 500;
+}
+
+.sp-mini-stats span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* TRADING TERMINAL */
+
+.sp-terminal {
+  min-width: 0;
+  background: #fffbf4;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border-radius: 28px;
+  border: 1px solid #e1d3c5;
+  box-shadow: 0 25px 70px #39241f10;
+}
+
+.sp-terminal-header,
+.sp-quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.sp-live {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #50704d;
+}
+
+.sp-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #63865b;
+  animation: sp-pulse 2s infinite;
+}
+
+.sp-balance {
+  padding: 2rem 0;
+}
+
+.sp-balance > span {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.sp-balance h3 {
+  font-size: clamp(2.7rem, 4.5vw, 4.5rem);
+  overflow-wrap: anywhere;
+}
+
+.sp-balance p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sp-stock-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sp-stock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  padding: 1rem;
+  border: 1px solid #e8ded4;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.25s, border 0.25s;
+}
+
+.sp-stock:hover,
+.sp-stock.active {
+  background: #f1e3d7;
+  border-color: #ae8b83;
+}
+
+.sp-stock strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.sp-stock small {
+  display: block;
+  font-size: 0.7rem;
+  margin-top: 0.3rem;
+}
+
+.sp-stock > div:last-child {
+  text-align: right;
+}
+
+.sp-positive {
+  color: #41734e;
+}
+
+.sp-negative {
+  color: #a44444;
+}
+
+.sp-order {
+  margin-top: 1.5rem;
+}
+
+.sp-order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  font-size: 0.85rem;
+}
+
+.sp-quantity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sp-quantity button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d9c6b6;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.sp-quantity button:hover {
+  background: #ead6c3;
+}
+
+.sp-trade-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.sp-trade-actions button {
+  min-height: 48px;
+  padding: 0.8rem;
+  border-radius: 100px;
+  border: 1px solid #53362f;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sp-trade-actions button:first-child {
+  background: #53362f;
+  color: white;
+}
+
+.sp-trade-actions button:last-child {
+  background: transparent;
+  color: #53362f;
+}
+
+.sp-message {
+  font-size: 0.75rem !important;
+  color: var(--muted);
+  margin-top: 1rem !important;
+  min-height: 2.8em;
+}
+
+.sp-reset {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  font-size: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* PRODUCT SHOWCASE */
+
+.sp-showcase {
+  background: #e9d9cc;
+  padding-block: clamp(5rem, 10vw, 10rem);
+  border-radius: 50% 50% 0 0 / 3% 3% 0 0;
+}
+
+.sp-centered {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sp-centered em {
+  color: #95665d;
+}
+
+.sp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid #bfa99b;
+  margin-bottom: 2rem;
+}
+
+.sp-tabs button {
+  padding: 1.5rem 0.5rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 1.6vw, 1.3rem);
+  transition: color 0.3s, background 0.3s;
+}
+
+.sp-tabs button span {
+  display: block;
+  font-size: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.sp-tabs button.active {
+  border-bottom-color: #53362f;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.sp-tabs button:hover {
+  background: #ffffff30;
+}
+
+.sp-feature-panel {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  animation: sp-enter 0.5s ease both;
+}
+
+.sp-feature-image {
+  min-width: 0;
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  background: #f7f2e7;
+  border-radius: 30px;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.sp-feature-image img {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  transition: transform 0.6s ease;
+}
+
+.sp-feature-image:hover img {
+  transform: scale(1.06);
+}
+
+.sp-feature-copy h3 {
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 0.95;
+}
+
+.sp-feature-copy p {
+  margin-block: 1.5rem 2rem;
+  color: var(--muted);
+}
+
+/* KNOWLEDGE QUIZ */
+
+.sp-quiz {
+  min-width: 0;
+  background: #e9c8c3;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 30px;
+}
+
+.sp-quiz-top strong {
+  background: #fff8ee;
+  padding: 0.5rem 0.9rem;
+  border-radius: 100px;
+}
+
+.sp-progress {
+  height: 5px;
+  border-radius: 20px;
+  background: #c7a29b;
+  overflow: hidden;
+  margin-block: 1.5rem 2rem;
+}
+
+.sp-progress > div {
+  height: 100%;
+  background: #79534a;
+  transition: width 0.5s ease;
+}
+
+.sp-question-number {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+.sp-quiz h3 {
+  font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+  line-height: 1;
+  margin-block: 1rem 2rem;
+}
+
+.sp-options {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.sp-options button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 60px;
+  padding: 1rem;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #fff8ee;
+  text-align: left;
+  color: var(--ink);
+  font-size: 0.9rem;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.sp-options button:not(:disabled):hover {
+  transform: translateX(5px);
+  border-color: #91695e;
+}
+
+.sp-options button span {
+  font-weight: 800;
+}
+
+.sp-options button.correct {
+  background: #dce8d4;
+  border-color: #71876a;
+  opacity: 1;
+}
+
+.sp-options button.incorrect {
+  background: #efb5ad;
+  border-color: #a85d53;
+  opacity: 1;
+}
+
+.sp-feedback {
+  margin-top: 1.5rem;
+  animation: sp-enter 0.4s ease both;
+}
+
+.sp-feedback p {
+  font-size: 0.9rem;
+  margin-block: 0.6rem 1.5rem;
+}
+
+.sp-quiz-result {
+  text-align: center;
+}
+
+.sp-quiz-result .sp-button {
+  margin-top: 1.5rem;
+}
+
+.sp-quiz-result .sp-reset {
+  display: block;
+  margin-inline: auto;
+}
+
+.sp-result-star {
+  font-size: 5rem;
+  color: #91695e;
+}
+
+/* FINAL CTA */
+
+.sp-final {
+  text-align: center;
+  background: #39241f;
+  color: #fff5e8;
+  padding: clamp(5rem, 10vw, 11rem) 6%;
+  border-radius: 50% 50% 0 0 / 5% 5% 0 0;
+}
+
+.sp-final h2 {
+  font-size: clamp(4rem, 9vw, 10rem);
+}
+
+.sp-final em {
+  color: #e4b9b3;
+}
+
+.sp-final p {
+  margin-block: 1.5rem 2rem;
+}
+
+.sp-final .sp-button {
+  background: #ead6c3;
+  color: #39241f !important;
+}
+
+/* ANIMATIONS */
+
+.sp-reveal.sp-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.sp-reveal.sp-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes sp-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sp-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes sp-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sp-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .sp-container {
+    width: 90%;
+  }
+
+  .sp-hero-grid,
+  .sp-demo-section,
+  .sp-quiz-section {
+    gap: 2.5rem;
+  }
+
+  .sp-hero h1 {
+    font-size: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .sp-floating-card {
+    left: -3%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .sp-hero-grid,
+  .sp-demo-section,
+  .sp-quiz-section,
+  .sp-feature-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sp-hero {
+    padding-top: 4rem;
+  }
+
+  .sp-hero h1 {
+    font-size: clamp(3.8rem, 11vw, 6rem);
+  }
+
+  .sp-page h2 {
+    font-size: clamp(3.2rem, 9vw, 5rem);
+  }
+
+  .sp-hero-visual > img {
+    height: 440px;
+  }
+
+  .sp-floating-card {
+    left: 4%;
+    bottom: 5%;
+  }
+
+  .sp-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-feature-image {
+    min-height: 240px;
+    padding: 1rem;
+  }
+
+  .sp-feature-copy {
+    padding-block: 1rem;
+  }
+
+  .sp-terminal,
+  .sp-quiz {
+    border-radius: 22px;
+  }
+
+  .sp-final {
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .sp-hero h1 {
+    font-size: 3.3rem;
+  }
+
+  .sp-page h2 {
+    font-size: 2.8rem;
+  }
+
+  .sp-hero-visual > img {
+    height: 340px;
+  }
+
+  .sp-terminal {
+    padding: 1rem;
+  }
+
+  .sp-stock {
+    padding: 0.7rem;
+  }
+
+  .sp-button {
+    width: 100%;
+  }
+
+  .sp-trade-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-page *,
+  .sp-page *::before,
+  .sp-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sp-reveal.sp-animate {
+    opacity: 1;
+    transform: none;
+  }
+}

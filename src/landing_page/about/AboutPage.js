@@ -1,157 +1,343 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./AboutPage.css";
 
-const petalData = [
-  { top: "15%", left: "5%", delay: "0s", duration: "4s" },
-  { top: "25%", right: "6%", delay: "1.2s", duration: "5s" },
-  { top: "65%", left: "3%", delay: "2s", duration: "3.8s" },
-  { top: "55%", right: "4%", delay: "0.6s", duration: "4.5s" },
+const stats = [
+  { number: "50+", label: "Simulated stocks" },
+  { number: "2s", label: "Price refresh rate" },
+  { number: "रु 0", label: "Real money needed" },
 ];
-const petalEmojis = ["🌸", "✿", "🌷", "❀"];
+
+const features = [
+  {
+    number: "01",
+    title: "Learn.",
+    description:
+      "Build your financial knowledge through interactive quizzes, lessons and rewards.",
+    type: "learn",
+  },
+  {
+    number: "02",
+    title: "Practice.",
+    description:
+      "Explore the stock market and place simulated trades without risking real money.",
+    type: "practice",
+  },
+  {
+    number: "03",
+    title: "Grow.",
+    description:
+      "Track your portfolio, unlock new levels and grow your financial confidence.",
+    type: "grow",
+  },
+];
+
+function Illustration({ type }) {
+  return (
+    <svg viewBox="0 0 300 220" className="sg-illustration" aria-hidden="true">
+      {type === "learn" && (
+        <>
+          <ellipse
+            cx="150"
+            cy="193"
+            rx="100"
+            ry="12"
+            fill="#000"
+            opacity=".08"
+          />
+          <path
+            d="M150 65 Q95 30 35 65 V175 Q95 140 150 175Z"
+            fill="#fff8ec"
+            stroke="#a66d68"
+            strokeWidth="2"
+          />
+          <path
+            d="M150 65 Q205 30 265 65 V175 Q205 140 150 175Z"
+            fill="#f9e8d8"
+            stroke="#a66d68"
+            strokeWidth="2"
+          />
+          {[85, 105, 125].map((y) => (
+            <g key={y} stroke="#ba9185" strokeWidth="2">
+              <path d={`M55 ${y} Q100 ${y - 15} 130 ${y}`} fill="none" />
+              <path d={`M170 ${y} Q210 ${y - 15} 245 ${y}`} fill="none" />
+            </g>
+          ))}
+          <circle cx="230" cy="48" r="28" fill="#c9a46c" />
+          <circle cx="230" cy="48" r="21" fill="#e8cb92" />
+          <text x="230" y="57" textAnchor="middle" fontSize="25" fill="#795334">
+            रु
+          </text>
+        </>
+      )}
+
+      {type === "practice" && (
+        <>
+          <ellipse
+            cx="150"
+            cy="200"
+            rx="110"
+            ry="12"
+            fill="#000"
+            opacity=".08"
+          />
+          <rect x="45" y="130" width="45" height="65" rx="7" fill="#c69c83" />
+          <rect x="110" y="95" width="45" height="100" rx="7" fill="#b98573" />
+          <rect x="175" y="45" width="45" height="150" rx="7" fill="#95665d" />
+          <path
+            d="M35 100 L100 65 L150 75 L240 15"
+            stroke="#69453c"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+          <path
+            d="M215 15 H240 V40"
+            fill="none"
+            stroke="#69453c"
+            strokeWidth="5"
+          />
+        </>
+      )}
+
+      {type === "grow" && (
+        <>
+          <ellipse
+            cx="150"
+            cy="202"
+            rx="90"
+            ry="12"
+            fill="#000"
+            opacity=".08"
+          />
+          <path
+            d="M150 140 Q130 75 150 20"
+            stroke="#65785b"
+            strokeWidth="5"
+            fill="none"
+          />
+          <path d="M145 90 Q65 95 65 35 Q135 35 145 90" fill="#8b9a7b" />
+          <path d="M150 65 Q155 5 225 15 Q220 65 150 65" fill="#a4b095" />
+          <path d="M150 120 Q220 60 245 100 Q210 140 150 120" fill="#65785b" />
+          <path d="M85 130 H215 L195 195 H105Z" fill="#936d80" />
+          <ellipse cx="150" cy="130" rx="65" ry="13" fill="#b798a7" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 function AboutHero() {
   return (
-    <div className="about-hero-wrap">
-      <div className="about-flag-strip" />
-      <div className="about-blob-1" />
-      <div className="about-blob-2" />
+    <section className="sg-hero">
+      <div className="sg-hero-orbit sg-orbit-one" />
+      <div className="sg-hero-orbit sg-orbit-two" />
 
-      {petalData.map((p, i) => (
-        <span
-          key={i}
-          className="about-petal"
-          style={{
-            top: p.top,
-            left: p.left,
-            right: p.right,
-            animationDelay: p.delay,
-            animationDuration: p.duration,
-          }}
-        >
-          {petalEmojis[i]}
-        </span>
-      ))}
+      <div className="sg-container sg-hero-grid">
+        <div className="sg-hero-content">
+          <span className="sg-eyebrow">ROOTED IN NEPAL · BUILT FOR YOU</span>
 
-      <div className="about-hero-inner">
-        <div className="about-badge">🇳🇵 &nbsp; नेपालको लागि बनाइएको</div>
-        <span className="about-devanagari">संगिनी — तपाईंको लगानी साथी</span>
-        <h1 className="about-hero-heading">
-          Learn, simulate, and grow —<br />
-          <em>your stock market companion</em> 🌸
-        </h1>
+          <h1>
+            Small steps.
+            <br />
+            Bigger <em>dreams.</em>
+          </h1>
+
+          <p className="sg-nepali">संगिनी — तपाईंको लगानी साथी</p>
+
+          <p className="sg-hero-description">
+            A little curiosity today. A lifetime of financial confidence
+            tomorrow.
+          </p>
+
+          <Link to="/signup" className="sg-button">
+            Begin your journey <span>↗</span>
+          </Link>
+        </div>
+
+        <div className="sg-hero-art" aria-hidden="true">
+          <div className="sg-art-halo" />
+          <div className="sg-coin sg-coin-back">रु</div>
+          <div className="sg-coin sg-coin-front">रु</div>
+          <span className="sg-sparkle sg-sparkle-one">✦</span>
+          <span className="sg-sparkle sg-sparkle-two">✧</span>
+          <span className="sg-art-caption">THE ART OF GROWING.</span>
+        </div>
       </div>
-    </div>
+
+      <span className="sg-hero-index">01 — THE BEGINNING</span>
+    </section>
   );
 }
 
 function AboutStory() {
   return (
-    <div className="about-story-wrap">
-      <div className="about-story-inner">
-        <div className="about-story-col">
-          <p>
-            <strong>Sangini</strong> — meaning <em>companion</em> in Nepali — is
-            a full-stack stock market simulator built for anyone who wants to
-            learn how investing works without risking real money. We believe the
-            stock market shouldn't feel intimidating, and that everyone deserves
-            a safe space to practice before they invest for real.
-          </p>
-          <p>
-            On Sangini, you can watch live-simulated stock prices move in real
-            time, place buy orders, and track your portfolio — all in a
-            risk-free environment that mirrors how a real trading platform
-            works.
-          </p>
-          <div className="about-stats-row">
-            <div className="about-stat">
-              <p className="about-stat-num">50+</p>
-              <p className="about-stat-label">Simulated stocks</p>
-            </div>
-            <div className="about-stat">
-              <p className="about-stat-num">2s</p>
-              <p className="about-stat-label">Price refresh rate</p>
-            </div>
-            <div className="about-stat">
-              <p className="about-stat-num">₹0</p>
-              <p className="about-stat-label">Real money needed</p>
-            </div>
-          </div>
+    <>
+      <section className="sg-container sg-story">
+        <div>
+          <span className="sg-eyebrow">OUR PHILOSOPHY</span>
+          <h2>
+            Money shouldn't
+            <br />
+            feel <em>complicated.</em>
+          </h2>
         </div>
 
-        <div className="about-story-col">
+        <div className="sg-story-copy">
           <p>
-            But Sangini is more than just a trading simulator. It comes with a
-            built-in <strong>Knowledge Portal</strong> — a gamified quiz system
-            where you can test your understanding of the stock market, earn
-            points for correct answers, and unlock new levels as you progress.
+            <strong>Sangini</strong> — meaning companion in Nepali — is a stock
+            market simulator designed for anyone curious about investing.
           </p>
+
           <p>
-            Your progress, points, and completed lessons are all saved to your
-            account, so every time you log back in, you pick up exactly where
-            you left off. Learning and investing, all in one place.
+            We believe everyone deserves a safe space to learn, experiment and
+            make mistakes before investing real money. Explore simulated stock
+            prices, place buy orders and build your own virtual portfolio.
           </p>
-          <p>
-            Sangini was built with the Nepali investor in mind — someone who is
-            curious about the market but has never had a simple, friendly place
-            to start. This is that place. 🌸
-          </p>
+
+          <p>No pressure. No real financial risk. Just you and your journey.</p>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="sg-container sg-stats">
+        {stats.map((stat) => (
+          <div className="sg-stat" key={stat.label}>
+            <strong>{stat.number}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="sg-container sg-features">
+        <div className="sg-section-heading">
+          <span className="sg-eyebrow">MADE FOR YOUR JOURNEY</span>
+          <h2>
+            A little better <em>every day.</em>
+          </h2>
+          <p>Everything you need to begin exploring the world of investing.</p>
+        </div>
+
+        <div className="sg-feature-grid">
+          {features.map((feature) => (
+            <article
+              className={`sg-feature-card sg-${feature.type}`}
+              key={feature.type}
+            >
+              <div className="sg-card-top">
+                <span>THE JOURNEY / {feature.number}</span>
+                <span>✳</span>
+              </div>
+
+              <h3>{feature.title}</h3>
+
+              <Illustration type={feature.type} />
+
+              <p>{feature.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="sg-knowledge">
+        <div className="sg-container sg-knowledge-grid">
+          <div className="sg-knowledge-art">
+            <Illustration type="learn" />
+          </div>
+
+          <div>
+            <span className="sg-eyebrow">THE KNOWLEDGE PORTAL</span>
+
+            <h2>
+              Curiosity is your
+              <br />
+              greatest <em>investment.</em>
+            </h2>
+
+            <p>
+              Test your understanding of the stock market through interactive
+              quizzes, earn points and unlock new levels.
+            </p>
+
+            <p>
+              Your progress and completed lessons are saved to your account, so
+              you can always pick up where you left off.
+            </p>
+
+            <Link to="/signup" className="sg-button">
+              Start learning <span>↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 
 function AboutTeam() {
   return (
-    <div className="about-team-wrap">
-      <h2 className="about-team-heading">
-        The person behind <em>Sangini</em>
-      </h2>
-      <p className="about-team-sub">संगिनीका संस्थापक</p>
+    <section className="sg-container sg-founder">
+      <div className="sg-founder-portrait">
+        <div className="sg-founder-monogram">ST.</div>
+        <span>THE HUMAN BEHIND THE IDEA</span>
+      </div>
 
-      <div className="about-founder-card">
-        <div className="about-founder-avatar">🌸</div>
-        <div className="about-founder-info">
-          <h3>Susani Tamang</h3>
-          <p className="about-founder-title">Founder & Developer</p>
-          <p>
-            Susani is a second-year Computer Science student who built Sangini
-            from scratch as a full-stack project. Noticing that stock market
-            investing felt inaccessible and overwhelming for most people her
-            age, she set out to build a platform that makes learning about
-            investing feel approachable, interactive, and even fun.
-          </p>
-          <p>
-            She designed and developed every part of Sangini — from the
-            real-time market simulator and portfolio tracker to the gamified
-            Knowledge Portal — using React, Node.js, Express, and MongoDB. She
-            is passionate about financial literacy and believes everyone should
-            have the tools to understand how money works. 🏔️
-          </p>
-          <div className="about-founder-links">
-            <button className="about-founder-link" onClick={() => {}}>
-              🌐 Homepage
-            </button>
-            <button className="about-founder-link" onClick={() => {}}>
-              💬 Community
-            </button>
-            <button className="about-founder-link" onClick={() => {}}>
-              🐦 Twitter
-            </button>
-          </div>
+      <div className="sg-founder-content">
+        <span className="sg-eyebrow">A NOTE FROM OUR FOUNDER</span>
+
+        <h2>
+          Built with <em>purpose.</em>
+        </h2>
+
+        <p className="sg-founder-quote">
+          “Understanding money should be accessible to everyone.”
+        </p>
+
+        <p>
+          Susani Tamang is a second-year Computer Science student who built
+          Sangini from scratch to make financial education approachable,
+          interactive and accessible.
+        </p>
+
+        <p>
+          From the simulated stock market and portfolio tracker to the gamified
+          Knowledge Portal, Sangini was designed and developed using React,
+          Node.js, Express and MongoDB.
+        </p>
+
+        <div className="sg-founder-signature">Susani Tamang</div>
+
+        <span className="sg-eyebrow">FOUNDER & DEVELOPER</span>
+
+        <div className="sg-tech-stack">
+          {["React", "Node.js", "Express", "MongoDB"].map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 function AboutPage() {
   return (
-    <div>
+    <main className="sg-about">
       <AboutHero />
       <AboutStory />
       <AboutTeam />
-    </div>
+
+      <section className="sg-final">
+        <span className="sg-eyebrow">YOUR NEXT CHAPTER</span>
+        <h2>
+          The future is <em>yours.</em>
+        </h2>
+        <p>Take your first step toward financial confidence.</p>
+        <Link to="/signup" className="sg-button">
+          Join Sangini <span>↗</span>
+        </Link>
+        <p className="sg-nepali">नेपालको लागि बनाइएको</p>
+      </section>
+    </main>
   );
 }
 

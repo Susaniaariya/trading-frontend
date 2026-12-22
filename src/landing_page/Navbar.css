@@ -1,0 +1,488 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+/* ==============================
+   NAVBAR FOUNDATION
+================================ */
+
+.sg-navbar {
+  --nav-cream: #f7f2e7;
+  --nav-ink: #39241f;
+  --nav-rose: #a57579;
+  --nav-muted: #79635c;
+  --nav-border: #dfd3c6;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+  background: rgba(247, 242, 231, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid var(--nav-border);
+
+  font-family: "DM Sans", sans-serif;
+}
+
+.sg-navbar * {
+  box-sizing: border-box;
+}
+
+.sg-nav-inner {
+  width: 92%;
+  max-width: 1600px;
+  min-height: 88px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* ==============================
+   BRAND
+================================ */
+
+.sg-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.sg-nav-logo {
+  height: 58px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==============================
+   NAVIGATION LINKS
+================================ */
+
+.sg-nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 1;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.sg-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  gap: clamp(1rem, 2vw, 2.4rem);
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sg-nav-link {
+  position: relative;
+
+  display: inline-block;
+  padding: 10px 0;
+
+  color: var(--nav-ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.25s ease;
+}
+
+.sg-nav-link::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--nav-rose);
+
+  transition: width 0.3s ease;
+}
+
+.sg-nav-link:hover,
+.sg-nav-link.active {
+  color: var(--nav-rose);
+}
+
+.sg-nav-link:hover::after,
+.sg-nav-link.active::after {
+  width: 100%;
+}
+
+/* ==============================
+   AUTHENTICATION ACTIONS
+================================ */
+
+.sg-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.sg-nav-login,
+.sg-nav-logout {
+  color: var(--nav-ink);
+  background: transparent;
+  border: none;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+  padding: 8px 0;
+
+  transition: color 0.25s ease;
+}
+
+.sg-nav-login:hover,
+.sg-nav-logout:hover {
+  color: var(--nav-rose);
+}
+
+.sg-nav-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+
+  background: var(--nav-ink);
+  color: var(--nav-cream);
+
+  border: 1px solid var(--nav-ink);
+  border-radius: 100px;
+
+  padding: 0.85rem 1.5rem;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.sg-nav-primary:hover {
+  background: var(--nav-rose);
+  border-color: var(--nav-rose);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sg-nav-primary span {
+  font-size: 1.1rem;
+  transition: transform 0.25s ease;
+}
+
+.sg-nav-primary:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* ==============================
+   VIRTUAL WALLET
+================================ */
+
+.sg-nav-wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  padding-right: 1.3rem;
+  border-right: 1px solid var(--nav-border);
+}
+
+.sg-wallet-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--nav-muted);
+
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sg-wallet-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--nav-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==============================
+   MOBILE MENU BUTTON
+================================ */
+
+.sg-nav-toggle {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+
+  background: transparent;
+  border: 1px solid var(--nav-border);
+  border-radius: 50%;
+
+  cursor: pointer;
+  padding: 11px;
+}
+
+.sg-nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+
+  background: var(--nav-ink);
+  border-radius: 2px;
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.sg-nav-toggle.is-open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.sg-nav-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.sg-nav-toggle.is-open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+.sg-navbar a:focus-visible,
+.sg-navbar button:focus-visible {
+  outline: 2px solid var(--nav-rose);
+  outline-offset: 5px;
+}
+
+/* ==============================
+   TABLET AND MOBILE
+================================ */
+
+@media (max-width: 900px) {
+  .sg-nav-inner {
+    min-height: 76px;
+    width: 90%;
+  }
+
+  .sg-nav-logo {
+    height: 50px;
+  }
+
+  .sg-nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.5px;
+  }
+
+  .sg-nav-content {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    background: var(--nav-cream);
+    border-bottom: 1px solid var(--nav-border);
+
+    padding: 1.5rem 5% 2rem;
+
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+
+    box-shadow: 0 15px 25px rgba(57, 36, 31, 0.06);
+  }
+
+  .sg-nav-content.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+
+    animation: sgMenuReveal 0.25s ease both;
+  }
+
+  .sg-nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .sg-nav-links li {
+    border-bottom: 1px solid var(--nav-border);
+  }
+
+  .sg-nav-link {
+    display: block;
+    font-size: 1.05rem;
+    padding: 1rem 0;
+  }
+
+  .sg-nav-link::after {
+    display: none;
+  }
+
+  .sg-nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .sg-nav-login,
+  .sg-nav-logout {
+    text-align: center;
+    padding: 0.8rem;
+  }
+
+  .sg-nav-primary {
+    justify-content: center;
+    min-height: 50px;
+  }
+
+  .sg-nav-wallet {
+    border-right: none;
+    border-bottom: 1px solid var(--nav-border);
+    padding: 0 0 1rem;
+  }
+
+  .sg-wallet-value {
+    font-size: 1.3rem;
+  }
+}
+
+@keyframes sgMenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .sg-nav-inner {
+    min-height: 68px;
+  }
+
+  .sg-nav-logo {
+    height: 44px;
+  }
+
+  .sg-nav-content {
+    max-height: calc(100dvh - 68px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-navbar *,
+  .sg-navbar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Final Sangini logo styling */
+
+.sg-navbar .sg-nav-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px;
+  text-decoration: none !important;
+  color: #39241f !important;
+  flex-shrink: 0;
+}
+
+.sg-navbar .sg-brand-symbol {
+  display: block !important;
+  width: 46px !important;
+  height: 40px !important;
+  min-width: 46px;
+  color: #a57579 !important;
+  flex-shrink: 0;
+}
+
+.sg-navbar .sg-brand-name {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 42px !important;
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: #39241f !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 600px) {
+  .sg-navbar .sg-brand-name {
+    font-size: 34px !important;
+  }
+
+  .sg-navbar .sg-brand-symbol {
+    width: 38px !important;
+    min-width: 38px;
+    height: 34px !important;
+  }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sg-nav-inner {
+    gap: 1rem;
+  }
+
+  .sg-nav-content {
+    gap: 1rem;
+  }
+
+  .sg-nav-links {
+    gap: 1rem;
+  }
+
+  .sg-nav-actions {
+    gap: 0.8rem;
+  }
+
+  .sg-nav-primary {
+    padding: 0.7rem 1rem;
+    gap: 0.8rem;
+  }
+
+  .sg-navbar .sg-brand-name {
+    font-size: 34px !important;
+  }
+}

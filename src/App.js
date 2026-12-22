@@ -3,7 +3,6 @@ import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute"; // Import the guard
 import Apps from "./pages/Apps";
 import Login from "./pages/Login";
-// ... other imports (Home, Signup, etc.)
 
 function App() {
   return (
