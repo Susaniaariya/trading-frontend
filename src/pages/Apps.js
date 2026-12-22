@@ -155,22 +155,25 @@ const petalData = [
   { emoji: "🌷", left: "88%", delay: "5s", duration: "12s" },
 ];
 
-// ✅ Your two deployed Vercel URLs
 const APP_URLS = {
-  trading: "https://sangini-frontend-tau.vercel.app",
-  dashboard: "https://sangini-dashboard.vercel.app",
+  trading: "https://sangini-dashboard.vercel.app",
+  dashboard: "https://sangini-dashboard.vercel.app/holdings",
 };
 
 const Apps = () => {
   const handleOpen = (app) => {
     const token = localStorage.getItem("token");
+
     if (!token) {
       alert("No session found. Please log in again.");
       window.location.href = "/login";
       return;
     }
-    // ✅ Pass token in URL so the dashboard can pick it up
-    window.location.href = `${APP_URLS[app]}/?token=${token}`;
+
+    const url = new URL(APP_URLS[app]);
+    url.searchParams.set("token", token);
+
+    window.location.href = url.toString();
   };
 
   return (
